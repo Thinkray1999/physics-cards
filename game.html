@@ -1,0 +1,1292 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>上古文明时光局 · Ancient Civilizations Quest</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <style>
+    :root {
+      --bg-parchment: #f6efe2;
+      --bg-card: #fcf9f2;
+      --bg-sand: #ece2ce;
+      --ink-dark: #231b15;
+      --ink-muted: #5d5044;
+      --obsidian: #18212e;
+      --gold: #a6721c;
+      --gold-lt: #f2cc7e;
+      --lapis: #1e4d7b;
+      --maroon: #7b232b;
+      --teal: #1a656b;
+      --saffron: #b2451a;
+    }
+    body {
+      background-color: var(--bg-parchment);
+      color: var(--ink-dark);
+      font-family: "Inter", "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(166, 114, 28, 0.08), transparent 36%),
+        radial-gradient(circle at 88% 85%, rgba(30, 77, 123, 0.08), transparent 38%);
+      min-height: 100vh;
+    }
+    .font-serif-title {
+      font-family: "Noto Serif SC", "Songti SC", "Georgia", serif;
+    }
+    .relic-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(166, 114, 28, 0.22);
+      box-shadow: 0 8px 24px rgba(35, 27, 21, 0.06);
+    }
+    .tab-btn {
+      transition: all 0.2s ease;
+    }
+    .tab-btn.active {
+      background: var(--obsidian);
+      color: var(--gold-lt);
+      box-shadow: 0 4px 12px rgba(24, 33, 46, 0.22);
+    }
+    .option-btn {
+      transition: transform 0.14s ease, border-color 0.16s ease, background-color 0.16s ease;
+    }
+    .option-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      border-color: var(--gold);
+      background-color: #fffbf2;
+    }
+    .meter-fill {
+      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes popIn {
+      0% { opacity: 0; transform: translateY(8px) scale(0.98); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .animate-pop {
+      animation: popIn 0.28s ease-out forwards;
+    }
+    .meander-bar {
+      height: 5px;
+      background: repeating-linear-gradient(
+        90deg,
+        #b28436 0px,
+        #b28436 10px,
+        #18212e 10px,
+        #18212e 14px,
+        #1a656b 14px,
+        #1a656b 24px,
+        #18212e 24px,
+        #18212e 28px
+      );
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-200 selection:text-stone-900">
+  <!-- Header -->
+  <header class="bg-[#18212e] text-[#fdfaf2] sticky top-0 z-30 shadow-lg">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-400/35 flex items-center justify-center shrink-0">
+          <svg class="w-6 h-6 text-[#f2cc7e]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M12 2L3 7v2h18V7l-9-5z" />
+            <path d="M5 10v8M9 10v8M15 10v8M19 10v8" />
+            <path d="M3 20h18" stroke-linecap="round" />
+          </svg>
+        </div>
+        <div class="truncate">
+          <div class="text-[11px] tracking-widest uppercase text-[#f2cc7e] font-semibold">Ancient Civilizations Quest</div>
+          <h1 class="font-serif-title text-lg sm:text-xl font-bold leading-tight truncate">上古文明时光局 · 互动小游戏</h1>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="btn-relics" type="button" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/35 text-xs sm:text-sm font-medium text-[#f2cc7e] transition">
+          <span>🏺</span>
+          <span>印章图鉴</span>
+          <span id="relic-count-badge" class="px-1.5 py-0.5 rounded-full bg-[#f2cc7e] text-[#18212e] text-xs font-bold">0/4</span>
+        </button>
+        <button id="btn-mute" type="button" aria-label="切换音效" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-base transition" title="开关古风音效">
+          🔊
+        </button>
+      </div>
+    </div>
+    <div class="meander-bar"></div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="max-w-5xl mx-auto px-4 py-5 pb-28 sm:pb-32 relative z-10">
+    <!-- Mode Switcher Tabs -->
+    <nav class="grid grid-cols-3 gap-2 sm:gap-3 mb-5 bg-[#ece2ce] p-1.5 rounded-2xl border border-amber-900/10" role="tablist">
+      <button id="tab-detective" type="button" role="tab" class="tab-btn active rounded-xl py-2.5 px-2 sm:px-4 text-center flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 text-xs sm:text-sm font-bold">
+        <span>🔍</span>
+        <span>文明大侦探</span>
+      </button>
+      <button id="tab-timeline" type="button" role="tab" class="tab-btn rounded-xl py-2.5 px-2 sm:px-4 text-center flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 text-xs sm:text-sm font-bold text-[#4a3e33]">
+        <span>⏳</span>
+        <span>时光拼图</span>
+      </button>
+      <button id="tab-dilemma" type="button" role="tab" class="tab-btn rounded-xl py-2.5 px-2 sm:px-4 text-center flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 text-xs sm:text-sm font-bold text-[#4a3e33]">
+        <span>👑</span>
+        <span>文明掌舵人</span>
+      </button>
+    </nav>
+
+    <!-- ========================================================= -->
+    <!-- MODE 1: 文明大侦探 (Artifact & Fact Detective Quiz)        -->
+    <!-- ========================================================= -->
+    <section id="view-detective" class="space-y-4">
+      <!-- Status Strip -->
+      <div class="relic-card rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-4">
+          <div>
+            <div class="text-[11px] uppercase tracking-wider text-[#6b5c4d] font-semibold">Progress 进度</div>
+            <div id="quiz-progress-text" class="text-base font-bold text-[#18212e]">第 1 / 10 题</div>
+          </div>
+          <div class="h-8 w-px bg-amber-900/15"></div>
+          <div>
+            <div class="text-[11px] uppercase tracking-wider text-[#6b5c4d] font-semibold">Score 积分</div>
+            <div class="flex items-center gap-2">
+              <span id="quiz-score" class="text-base font-bold text-[#a6721c]">0</span>
+              <span id="quiz-streak" class="hidden text-xs px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 font-bold">🔥 0连击</span>
+            </div>
+          </div>
+        </div>
+        <div class="flex items-center gap-3">
+          <div id="quiz-hearts" class="text-xl tracking-wider" aria-label="状态笑脸">😄😄😄</div>
+          <button id="btn-quiz-restart" type="button" class="text-xs px-3 py-1.5 rounded-lg bg-[#ece2ce] hover:bg-[#e1d3b8] text-[#3a2f25] font-semibold transition">重新开始</button>
+        </div>
+        <div class="w-full h-2 bg-[#ece2ce] rounded-full overflow-hidden">
+          <div id="quiz-bar" class="h-full bg-gradient-to-r from-[#1e4d7b] via-[#a6721c] to-[#b2451a] transition-all duration-300" style="width: 10%"></div>
+        </div>
+      </div>
+
+      <!-- Question Card -->
+      <div id="quiz-stage" class="relic-card rounded-3xl p-5 sm:p-7 animate-pop">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <span id="quiz-era-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-[#1e4d7b] text-white">两河流域 · Mesopotamia</span>
+          <span id="quiz-tag" class="text-xs font-semibold text-[#7b232b] bg-[#f5e6e8] px-2.5 py-1 rounded-full">易混排雷</span>
+        </div>
+
+        <h2 id="quiz-question" class="font-serif-title text-xl sm:text-2xl font-bold text-[#18212e] leading-snug mb-5"></h2>
+
+        <div id="quiz-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+
+        <!-- Feedback Box -->
+        <div id="quiz-feedback" class="hidden mt-5 rounded-2xl p-4 border animate-pop">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <div id="quiz-fb-title" class="font-bold text-base mb-1"></div>
+              <p id="quiz-fb-text" class="text-sm leading-relaxed text-[#3a2f25]"></p>
+            </div>
+          </div>
+          <div class="mt-4 flex justify-end">
+            <button id="btn-quiz-next" type="button" class="px-5 py-2 rounded-xl bg-[#18212e] hover:bg-[#263447] text-[#f2cc7e] text-sm font-bold transition">下一题 →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quiz Result Card -->
+      <div id="quiz-result" class="hidden relic-card rounded-3xl p-6 sm:p-8 text-center animate-pop">
+        <div id="quiz-result-icon" class="text-5xl mb-3">🏆</div>
+        <h2 id="quiz-result-title" class="font-serif-title text-2xl font-bold text-[#18212e] mb-2"></h2>
+        <p id="quiz-result-desc" class="text-sm text-[#5d5044] max-w-md mx-auto mb-5"></p>
+        <div class="inline-flex items-center gap-6 bg-[#f5efe2] px-6 py-3 rounded-2xl border border-amber-900/10 mb-6">
+          <div>
+            <div class="text-xs text-[#6b5c4d]">最终得分</div>
+            <div id="quiz-final-score" class="text-2xl font-bold text-[#a6721c]">0</div>
+          </div>
+          <div class="h-8 w-px bg-amber-900/15"></div>
+          <div>
+            <div class="text-xs text-[#6b5c4d]">答对题数</div>
+            <div id="quiz-final-correct" class="text-2xl font-bold text-[#1a656b]">0/10</div>
+          </div>
+        </div>
+        <div class="flex flex-wrap justify-center gap-3">
+          <button id="btn-quiz-again" type="button" class="px-5 py-2.5 rounded-xl bg-[#18212e] text-[#f2cc7e] text-sm font-bold hover:opacity-95 transition">再玩一局</button>
+          <button id="btn-goto-timeline" type="button" class="px-5 py-2.5 rounded-xl bg-[#1e4d7b] text-white text-sm font-bold hover:opacity-95 transition">挑战「时光拼图」→</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- MODE 2: 时光拼图 (Dynastic Timeline Builder)               -->
+    <!-- ========================================================= -->
+    <section id="view-timeline" class="hidden space-y-4">
+      <div class="relic-card rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="font-serif-title text-lg font-bold text-[#18212e]">时光拼图 · Dynastic Timeline Builder</h2>
+          <p class="text-xs text-[#5d5044]">点击下方打乱的历史卡片，按从早到晚顺序排入时间轴；点击已放入的卡片可退回。</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="btn-puzzle-a" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-[#1e4d7b] text-white transition">关卡一：两河五朝</button>
+          <button id="btn-puzzle-b" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-[#ece2ce] text-[#3a2f25] transition">关卡二：跨文明演进</button>
+        </div>
+      </div>
+
+      <div class="relic-card rounded-3xl p-5 sm:p-6 space-y-5">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <span id="tl-puzzle-title" class="text-sm font-bold text-[#1e4d7b]"></span>
+          <span id="tl-status-pill" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-[#ece2ce] text-[#5d5044]">待排序</span>
+        </div>
+
+        <!-- Ordered Slots -->
+        <div id="tl-slots" class="grid grid-cols-1 sm:grid-cols-5 gap-2.5"></div>
+
+        <!-- Card Bank -->
+        <div>
+          <div class="text-xs font-bold uppercase tracking-wider text-[#6b5c4d] mb-2">待选历史卡片 · Click to Place</div>
+          <div id="tl-bank" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+        </div>
+
+        <!-- Controls -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-amber-900/10">
+          <button id="btn-tl-reset" type="button" class="px-4 py-2 rounded-xl bg-[#ece2ce] hover:bg-[#e0d2b6] text-xs sm:text-sm font-bold text-[#3a2f25] transition">清空重排</button>
+          <div class="flex items-center gap-2">
+            <button id="btn-tl-hint" type="button" class="px-4 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-xs sm:text-sm font-bold text-amber-900 transition">💡 给个提示</button>
+            <button id="btn-tl-check" type="button" class="px-5 py-2 rounded-xl bg-[#18212e] hover:bg-[#273549] text-xs sm:text-sm font-bold text-[#f2cc7e] transition">验证时间轴</button>
+          </div>
+        </div>
+
+        <div id="tl-feedback" class="hidden rounded-2xl p-4 text-sm animate-pop"></div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- MODE 3: 文明掌舵人 (Ruler's Dilemma — Reigns Style)         -->
+    <!-- ========================================================= -->
+    <section id="view-dilemma" class="hidden space-y-4">
+      <!-- Resource Meters -->
+      <div class="relic-card rounded-2xl p-4 grid grid-cols-3 gap-3 sm:gap-5">
+        <div>
+          <div class="flex items-center justify-between text-xs font-bold mb-1.5">
+            <span class="text-[#7b232b]">⚔️ 国力 Power</span>
+            <span id="stat-power-val">50</span>
+          </div>
+          <div class="h-2.5 bg-[#ece2ce] rounded-full overflow-hidden">
+            <div id="stat-power-bar" class="meter-fill h-full bg-[#7b232b] rounded-full" style="width: 50%"></div>
+          </div>
+        </div>
+        <div>
+          <div class="flex items-center justify-between text-xs font-bold mb-1.5">
+            <span class="text-[#1a656b]">⛵ 商贸 Trade</span>
+            <span id="stat-trade-val">50</span>
+          </div>
+          <div class="h-2.5 bg-[#ece2ce] rounded-full overflow-hidden">
+            <div id="stat-trade-bar" class="meter-fill h-full bg-[#1a656b] rounded-full" style="width: 50%"></div>
+          </div>
+        </div>
+        <div>
+          <div class="flex items-center justify-between text-xs font-bold mb-1.5">
+            <span class="text-[#a6721c]">📜 传承 Legacy</span>
+            <span id="stat-legacy-val">50</span>
+          </div>
+          <div class="h-2.5 bg-[#ece2ce] rounded-full overflow-hidden">
+            <div id="stat-legacy-bar" class="meter-fill h-full bg-[#a6721c] rounded-full" style="width: 50%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dilemma Card -->
+      <div id="dilemma-stage" class="relic-card rounded-3xl p-5 sm:p-7 animate-pop">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <span id="dil-role" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-[#18212e] text-[#f2cc7e]"></span>
+          <span id="dil-step" class="text-xs font-bold text-[#6b5c4d]">抉择 1 / 6</span>
+        </div>
+
+        <h2 id="dil-title" class="font-serif-title text-xl sm:text-2xl font-bold text-[#18212e] mb-2"></h2>
+        <p id="dil-desc" class="text-sm sm:text-base text-[#4a3e33] leading-relaxed mb-6"></p>
+
+        <div id="dil-choices" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+
+        <div id="dil-outcome" class="hidden mt-5 rounded-2xl p-4 bg-[#f5efe2] border border-amber-900/15 animate-pop">
+          <div id="dil-outcome-badge" class="text-xs font-bold uppercase tracking-wider text-[#a6721c] mb-1">真实历史回响 · Historical Echo</div>
+          <p id="dil-outcome-text" class="text-sm text-[#231b15] leading-relaxed"></p>
+          <div class="mt-4 flex justify-end">
+            <button id="btn-dil-next" type="button" class="px-5 py-2 rounded-xl bg-[#18212e] text-[#f2cc7e] text-sm font-bold hover:opacity-95 transition">下一场抉择 →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dilemma Summary -->
+      <div id="dilemma-result" class="hidden relic-card rounded-3xl p-6 sm:p-8 text-center animate-pop">
+        <div class="text-5xl mb-3">👑</div>
+        <div class="text-xs font-bold uppercase tracking-widest text-[#a6721c] mb-1">文明执政官称号</div>
+        <h2 id="dil-rank-title" class="font-serif-title text-2xl sm:text-3xl font-bold text-[#18212e] mb-2"></h2>
+        <p id="dil-rank-desc" class="text-sm text-[#5d5044] max-w-lg mx-auto mb-6"></p>
+        <div class="flex flex-wrap justify-center gap-3">
+          <button id="btn-dil-restart" type="button" class="px-5 py-2.5 rounded-xl bg-[#18212e] text-[#f2cc7e] text-sm font-bold hover:opacity-95 transition">重新执政</button>
+          <button id="btn-open-relics-end" type="button" class="px-5 py-2.5 rounded-xl bg-[#a6721c] text-white text-sm font-bold hover:opacity-95 transition">查看解锁的文明印章</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Synthesis Footer -->
+    <footer class="mt-6 rounded-lg bg-[#18212e] text-[#f2cc7e] px-5 py-3.5 text-center text-xs sm:text-sm font-medium tracking-wide shadow">
+      “意音各成孤岛，字母乘风远航；众神林立，独生一神；工具一换，拿得住的人就换了。”
+    </footer>
+    <div class="mt-4 text-center space-y-1 select-none">
+      <div class="text-[11px] tracking-[0.25em] uppercase text-[#8a6838]/70 font-semibold">
+        ✦ Mesopotamia · Ancient Egypt · Indus Valley · Phoenicia ✦
+      </div>
+      <div class="text-[11px] tracking-wider text-[#6b5c4d]/80">
+        © 2026 Thinkray. All rights reserved.
+      </div>
+    </div>
+  </main>
+
+  <!-- Ancient Civilizations Panoramic Watermark Frieze (暗花背景) -->
+  <div aria-hidden="true" class="fixed bottom-0 inset-x-0 pointer-events-none select-none z-0 overflow-hidden">
+    <svg viewBox="0 0 1440 220" preserveAspectRatio="xMidYMax slice" class="w-full h-40 sm:h-52 text-[#8a6838] opacity-[0.22]">
+      <defs>
+        <linearGradient id="wm-fade" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="currentColor" stop-opacity="0.15" />
+          <stop offset="45%" stop-color="currentColor" stop-opacity="0.75" />
+          <stop offset="100%" stop-color="currentColor" stop-opacity="1" />
+        </linearGradient>
+        <pattern id="wm-meander" x="0" y="0" width="40" height="16" patternUnits="userSpaceOnUse">
+          <path d="M0 14 H36 V4 H10 V10 H28 V8 H16" fill="none" stroke="currentColor" stroke-width="2" />
+        </pattern>
+      </defs>
+
+      <!-- Distant Soft Sun & Horizon Rays -->
+      <circle cx="720" cy="185" r="95" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="6 6" opacity="0.55" />
+      <circle cx="720" cy="185" r="62" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.45" />
+
+      <!-- 1. Mesopotamia: Stepped Sumerian Ziggurat & Cuneiform Marks (Left) -->
+      <g fill="url(#wm-fade)">
+        <rect x="40" y="168" width="210" height="32" />
+        <rect x="65" y="138" width="160" height="30" />
+        <rect x="92" y="110" width="106" height="28" />
+        <rect x="120" y="84" width="50" height="26" />
+        <!-- Central Stairway -->
+        <polygon points="135,110 155,110 175,200 115,200" opacity="0.45" />
+        <!-- Subtle Ishtar Arch -->
+        <path d="M268 200 V142 H318 V200 H304 V168 A11 11 0 0 0 282 168 V200 Z" />
+      </g>
+
+      <!-- 2. Ancient Egypt: Great Pyramids, Sphinx Silhouette & Palm (Mid-Left) -->
+      <g fill="url(#wm-fade)">
+        <polygon points="365,200 455,82 545,200" />
+        <polygon points="490,200 562,108 634,200" opacity="0.82" />
+        <polygon points="328,200 374,142 420,200" opacity="0.65" />
+        <!-- Stylized Sphinx -->
+        <path d="M598 200 H668 V186 H648 L642 166 C640 158 626 158 624 166 L618 182 H598 Z" />
+      </g>
+
+      <!-- 3. Ancient India: Harappan Stepped Citadel & Sacred Lotus Arch (Mid-Right) -->
+      <g fill="url(#wm-fade)">
+        <!-- Sacred Lotus Watermark Centerpiece -->
+        <path d="M720 120 C734 142 738 166 720 194 C702 166 706 142 720 120 Z" opacity="0.85" />
+        <path d="M720 194 C746 176 762 154 756 134 C740 144 728 164 720 194 Z" opacity="0.65" />
+        <path d="M720 194 C694 176 678 154 684 134 C700 144 712 164 720 194 Z" opacity="0.65" />
+        <!-- Harappan Brick Terraces & Gate -->
+        <rect x="800" y="156" width="150" height="44" />
+        <rect x="822" y="130" width="106" height="26" />
+        <rect x="808" y="142" width="18" height="14" />
+        <rect x="924" y="142" width="18" height="14" />
+        <path d="M862 200 V168 A13 13 0 0 1 888 168 V200 Z" fill="#f6efe2" opacity="0.65" />
+        <!-- Stylized Indus Arch & Pillars -->
+        <rect x="965" y="162" width="95" height="38" opacity="0.78" />
+        <rect x="975" y="146" width="12" height="16" />
+        <rect x="1006" y="146" width="12" height="16" />
+        <rect x="1038" y="146" width="12" height="16" />
+      </g>
+
+      <!-- 4. Phoenicia: Mediterranean Sailing Galley & Waves (Right) -->
+      <g fill="url(#wm-fade)">
+        <!-- Hull -->
+        <path d="M1125 174 Q1210 202 1295 172 L1282 188 Q1210 206 1138 188 Z" />
+        <!-- Mast & Billowing Sail -->
+        <rect x="1208" y="96" width="4.5" height="82" />
+        <path d="M1212 104 Q1268 118 1262 160 L1212 160 Z" opacity="0.85" />
+        <path d="M1208 110 Q1168 124 1172 158 L1208 158 Z" opacity="0.55" />
+        <!-- Ancient Waves -->
+        <path d="M1085 194 Q1115 182 1145 194 T1205 194 T1265 194 T1325 194 T1395 194" fill="none" stroke="currentColor" stroke-width="3" />
+      </g>
+
+      <!-- Classical Bottom Meander Relief Band -->
+      <rect x="0" y="200" width="1440" height="20" fill="url(#wm-meander)" opacity="0.9" />
+    </svg>
+  </div>
+
+
+  <!-- Relic Collection Modal -->
+  <div id="relic-modal" class="hidden fixed inset-0 z-50 bg-black/55 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="relic-card rounded-3xl max-w-xl w-full p-6 animate-pop relative">
+      <div class="flex items-center justify-between mb-4">
+        <div>
+          <div class="text-[11px] uppercase tracking-widest text-[#a6721c] font-bold">Museum Stamp Collection</div>
+          <h3 class="font-serif-title text-xl font-bold text-[#18212e]">上古文明印章图鉴</h3>
+        </div>
+        <button id="btn-close-relics" type="button" class="w-8 h-8 rounded-full bg-[#ece2ce] hover:bg-[#dfd2b6] flex items-center justify-center font-bold text-[#3a2f25]">✕</button>
+      </div>
+      <div id="relic-grid" class="grid grid-cols-2 gap-3 mb-4"></div>
+      <p class="text-xs text-[#6b5c4d] text-center">游玩「文明大侦探」「时光拼图」「文明掌舵人」即可陆续点亮四枚文明印章。</p>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-[#18212e] text-[#f2cc7e] text-sm font-bold shadow-xl border border-amber-400/35"></div>
+
+  <script>
+    // =========================================================================
+    // 1. Web Audio API Synthesized Ancient Chime / Harp / Drum SFX
+    // =========================================================================
+    const SFX = (() => {
+      let ctx = null;
+      let muted = false;
+
+      function ensureCtx() {
+        if (!ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) ctx = new AC();
+        }
+        if (ctx && ctx.state === 'suspended') ctx.resume();
+      }
+
+      function tone(freq, duration, type = 'triangle', gainVal = 0.14, delay = 0) {
+        if (muted) return;
+        try {
+          ensureCtx();
+          if (!ctx) return;
+          const now = ctx.currentTime + delay;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.exponentialRampToValueAtTime(gainVal, now + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + duration + 0.02);
+        } catch (_) {}
+      }
+
+      return {
+        toggle() {
+          muted = !muted;
+          return muted;
+        },
+        click() { tone(523.25, 0.09, 'sine', 0.08); },
+        correct() {
+          tone(523.25, 0.22, 'triangle', 0.13, 0);
+          tone(659.25, 0.25, 'triangle', 0.13, 0.08);
+          tone(783.99, 0.35, 'triangle', 0.14, 0.16);
+        },
+        wrong() {
+          tone(196.0, 0.22, 'sawtooth', 0.08, 0);
+          tone(155.56, 0.30, 'triangle', 0.10, 0.10);
+        },
+        unlock() {
+          [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => tone(f, 0.38, 'triangle', 0.14, i * 0.09));
+        }
+      };
+    })();
+
+    // =========================================================================
+    // 2. Persistent State & Collectible Relics
+    // =========================================================================
+    const RELICS = [
+      {
+        id: 'mesopotamia',
+        name: '巴比伦泥板印章',
+        en: 'Mesopotamian Tablet',
+        color: '#1e4d7b',
+        hint: '在「文明大侦探」答对至少 4 题解锁',
+        svg: `<svg viewBox="0 0 48 48" class="w-11 h-11"><rect x="8" y="6" width="32" height="36" rx="5" fill="#1e4d7b"/><path d="M15 16h18M15 23h14M15 30h18M20 14l-3 4M28 21l-3 4" stroke="#f2cc7e" stroke-width="2.4" stroke-linecap="round"/></svg>`
+      },
+      {
+        id: 'egypt',
+        name: '尼罗河金字塔印章',
+        en: 'Pharaonic Pyramid',
+        color: '#a6721c',
+        hint: '完成「时光拼图」任意一关解锁',
+        svg: `<svg viewBox="0 0 48 48" class="w-11 h-11"><circle cx="24" cy="24" r="20" fill="#a6721c"/><polygon points="24,11 10,34 38,34" fill="#f2cc7e"/><polygon points="24,11 24,34 38,34" fill="#d9a441"/></svg>`
+      },
+      {
+        id: 'india',
+        name: '哈拉帕红砖印章',
+        en: 'Harappan Seal',
+        color: '#b2451a',
+        hint: '完成「文明掌舵人」全部 6 场抉择解锁',
+        svg: `<svg viewBox="0 0 48 48" class="w-11 h-11"><rect x="7" y="7" width="34" height="34" rx="6" fill="#b2451a"/><rect x="13" y="13" width="22" height="22" rx="2" fill="none" stroke="#f2cc7e" stroke-width="2.4"/><path d="M18 28h12M19 22l5-5 5 5" stroke="#f2cc7e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+      },
+      {
+        id: 'foundations',
+        name: '腓尼基商船印章',
+        en: 'Phoenician Galley',
+        color: '#1a656b',
+        hint: '在「文明大侦探」取得 80 分以上解锁',
+        svg: `<svg viewBox="0 0 48 48" class="w-11 h-11"><circle cx="24" cy="24" r="20" fill="#1a656b"/><path d="M12 29c4 5 20 5 24 0H12z" fill="#f2cc7e"/><path d="M24 12v15M24 13c7 2 9 8 7 13h-7V13z" fill="#fcf9f2" stroke="#f2cc7e" stroke-width="1.5"/></svg>`
+      }
+    ];
+
+    let unlockedRelics = new Set();
+    try {
+      const saved = JSON.parse(localStorage.getItem('ac_quest_relics') || '[]');
+      if (Array.isArray(saved)) unlockedRelics = new Set(saved);
+    } catch (_) {}
+
+    function saveRelics() {
+      try {
+        localStorage.setItem('ac_quest_relics', JSON.stringify(Array.from(unlockedRelics)));
+      } catch (_) {}
+      document.getElementById('relic-count-badge').textContent = `${unlockedRelics.size}/${RELICS.length}`;
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(t._timer);
+      t._timer = setTimeout(() => t.classList.add('hidden'), 2800);
+    }
+
+    function unlockRelic(id) {
+      if (unlockedRelics.has(id)) return;
+      unlockedRelics.add(id);
+      saveRelics();
+      SFX.unlock();
+      const r = RELICS.find(x => x.id === id);
+      if (r) showToast(`✨ 解锁新印章：${r.name}！`);
+    }
+
+    function renderRelicModal() {
+      const grid = document.getElementById('relic-grid');
+      grid.innerHTML = RELICS.map(r => {
+        const has = unlockedRelics.has(r.id);
+        return `
+          <div class="rounded-2xl p-3.5 border ${has ? 'bg-[#fcf9f2] border-amber-500/40' : 'bg-[#ece2ce]/60 border-stone-300/60 opacity-75'} flex items-center gap-3">
+            <div class="shrink-0 ${has ? '' : 'grayscale opacity-40'}">${r.svg}</div>
+            <div class="min-w-0">
+              <div class="font-bold text-sm text-[#18212e] truncate">${has ? r.name : '未解锁印章'}</div>
+              <div class="text-[11px] text-[#6b5c4d] leading-snug mt-0.5">${has ? r.en : r.hint}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 3. MODE 1 DATA & LOGIC — 文明大侦探 (10 Grounded Questions)
+    // =========================================================================
+    const QUIZ_DATA = [
+      {
+        era: '两河流域 · Mesopotamia',
+        eraColor: '#1e4d7b',
+        tag: '地理分区',
+        q: '美索不达米亚分南北三区，从上游北部到下游南部的正确排列是？',
+        options: [
+          '亚述 (Assyria) → 巴比伦 (Babylon) → 苏美尔 (Sumer)',
+          '苏美尔 (Sumer) → 巴比伦 (Babylon) → 亚述 (Assyria)',
+          '巴比伦 (Babylon) → 亚述 (Assyria) → 苏美尔 (Sumer)',
+          '腓尼基 (Phoenicia) → 巴比伦 (Babylon) → 亚述 (Assyria)'
+        ],
+        ans: 0,
+        explain: '两河即幼发拉底河与底格里斯河：上游北部是亚述，中部是巴比伦，下游南部是率先建城邦的苏美尔；腓尼基在西亚沿海，不属两河。'
+      },
+      {
+        era: '两河流域 · Mesopotamia',
+        eraColor: '#1e4d7b',
+        tag: '易混君主',
+        q: '以下哪位君主建立了「人类第一个跨民族帝国」？',
+        options: [
+          '汉谟拉比 (Hammurabi) · 古巴比伦',
+          '萨尔贡 (Sargon) · 阿卡德',
+          '尼布甲尼撒二世 (Nebuchadnezzar II) · 新巴比伦',
+          '拉美西斯二世 · 古埃及'
+        ],
+        ans: 1,
+        explain: '阿卡德的萨尔贡征服苏美尔，建立了人类第一个跨民族帝国；汉谟拉比对应《汉谟拉比法典》，尼布甲尼撒二世对应巴比伦之囚与空中花园。'
+      },
+      {
+        era: '两河流域 · Mesopotamia',
+        eraColor: '#1e4d7b',
+        tag: '历史反差',
+        q: '关于「铁血军国」亚述帝国的对外征伐与文化特征，以下哪项准确？',
+        options: [
+          '彻底灭亡了埃及并设为长期行省',
+          '摧毁了腓尼基的全部海上商贸',
+          '一边四处征伐，一边建有大型泥板图书馆',
+          '与米底联手灭掉了新巴比伦'
+        ],
+        ans: 2,
+        explain: '亚述虽是铁血军国，却建有大型泥板图书馆；它对埃及只是短期劫掠占领（埃及后复国），对腓尼基则是纳贡附庸并保留商贸。'
+      },
+      {
+        era: '古埃及 · Ancient Egypt',
+        eraColor: '#a6721c',
+        tag: '地理缺口',
+        q: '古埃及东西被沙漠环抱、长期稳定，但赫梯、亚述、波斯都从同一个薄弱缺口攻入，它是？',
+        options: [
+          '西北开伯尔山口 (Khyber Pass)',
+          '东北西奈半岛 (Sinai Peninsula)',
+          '南部红海海峡',
+          '西部利比亚沙漠绿洲'
+        ],
+        ans: 1,
+        explain: '东北部的西奈半岛是古埃及唯一薄弱的陆上缺口，赫梯、亚述与最终吞并埃及的波斯都由此打进来。'
+      },
+      {
+        era: '古埃及 · Ancient Egypt',
+        eraColor: '#a6721c',
+        tag: '标志事件',
+        q: '新王国鼎盛时期与赫梯争霸、平分秋色，战后签订了「人类现存最早和平条约」的战役是？',
+        options: [
+          '卡迭石战役 (Battle of Kadesh)',
+          '尼罗河三角洲之战',
+          '巴比伦围城战',
+          '推罗海战'
+        ],
+        ans: 0,
+        explain: '新王国与赫梯在卡迭石战役中平分秋色，战后签订了人类现存最早的和平条约。'
+      },
+      {
+        era: '古埃及 · Ancient Egypt',
+        eraColor: '#a6721c',
+        tag: '文明转折',
+        q: '为什么说「海上民族 (Sea Peoples)」是古埃及帝国时代的终点？',
+        options: [
+          '海上民族直接攻占埃及并建立了新王朝',
+          '埃及虽惨胜海上民族，但国力暴跌、向内收缩，再无力向外争霸',
+          '海上民族切断了尼罗河定期泛滥',
+          '海上民族毁掉了《亡灵书》与木乃伊传统'
+        ],
+        ans: 1,
+        explain: '埃及在抵御海上民族一战中虽然打赢了，却元气大伤、国力暴跌，从此向内收缩，帝国时代画上句号。'
+      },
+      {
+        era: '古印度 · Ancient India',
+        eraColor: '#b2451a',
+        tag: '易混辨析',
+        q: '关于南亚印度河流域的「哈拉帕文明 (Harappan Civilization)」，以下说法正确的是？',
+        options: [
+          '它是由雅利安人建立并推行四大种姓的文明',
+          '以宏伟王宫、巨型神庙和大规模战争遗迹闻名',
+          '是更早的本土城市文明，街道规整、家家有下水道，非雅利安人所建',
+          '留下了大量已完全破译的梵文泥板文献'
+        ],
+        ans: 2,
+        explain: '哈拉帕文明（约前2600—前1900年）是早于雅利安人的本土城市文明，几乎看不到大型王宫和神庙，印章文字至今未破译。'
+      },
+      {
+        era: '古印度 · Ancient India',
+        eraColor: '#b2451a',
+        tag: '地理缺口',
+        q: '印度次大陆三面环海、北阻喜马拉雅，约公元前 1500 年雅利安人是从哪一唯一大缺口迁入南亚的？',
+        options: [
+          '东北西奈半岛 (Sinai Peninsula)',
+          '西北开伯尔山口 (Khyber Pass)',
+          '南部印度洋海路',
+          '恒河三角洲河口'
+        ],
+        ans: 1,
+        explain: '西北的开伯尔山口是印度次大陆唯一的陆上大缺口，雅利安人及后世众多征服者皆由此进入南亚。'
+      },
+      {
+        era: '上古文明的底座 · Foundations',
+        eraColor: '#1a656b',
+        tag: '文字与商业',
+        q: '腓尼基商船把纯音字母传遍地中海，其中哪座腓尼基商港的名字演变成了希腊语里的「书」？',
+        options: [
+          '推罗 (Tyre)',
+          '西顿 (Sidon)',
+          '比布鲁斯 (Byblos)',
+          '哈拉帕 (Harappa)'
+        ],
+        ans: 2,
+        explain: '腓尼基字母把符号压缩到二十余个，打破书吏垄断；其著名商港比布鲁斯 (Byblos) 后来演变为希腊语“书”的词源。'
+      },
+      {
+        era: '上古文明的底座 · Foundations',
+        eraColor: '#1a656b',
+        tag: '宗教与技术',
+        q: '以下关于上古宗教融合与冶金技术的表述，哪一项符合历史逻辑？',
+        options: [
+          '波斯帝国本身是宽容多神教，没有核心主神',
+          '青铜因受制于锡矿与长途贸易网，掌握铸兵权者催生城市与王权；铁矿普及则催生步兵方阵',
+          '中国比东地中海更早进入炼铁时代',
+          '巴比伦归回前的早期犹太文献就已有完整的天使与末日审判体系'
+        ],
+        ans: 1,
+        explain: '工具材质重塑权力归属：青铜卡锡矿催生王权，铁矿广布催生城邦步兵方阵；中国炼铁虽晚东地中海约千年，但凭高炉温直接跨入生铁时代。'
+      }
+    ];
+
+    let qIdx = 0, qScore = 0, qCorrect = 0, qStreak = 0, qHearts = 3, qLocked = false;
+    function getMoodEmojis(lives) {
+      if (lives >= 3) return '😄😄😄';
+      if (lives === 2) return '🙂🙂😅';
+      if (lives === 1) return '😰😵😵';
+      return '😵😵😵';
+    }
+
+    function renderQuiz() {
+      const stage = document.getElementById('quiz-stage');
+      const result = document.getElementById('quiz-result');
+      if (qIdx >= QUIZ_DATA.length || qHearts <= 0) {
+        stage.classList.add('hidden');
+        result.classList.remove('hidden');
+        document.getElementById('quiz-final-score').textContent = qScore;
+        document.getElementById('quiz-final-correct').textContent = `${qCorrect}/${QUIZ_DATA.length}`;
+        if (qCorrect >= 4) unlockRelic('mesopotamia');
+        if (qScore >= 80) unlockRelic('foundations');
+
+        const titleEl = document.getElementById('quiz-result-title');
+        const descEl = document.getElementById('quiz-result-desc');
+        const iconEl = document.getElementById('quiz-result-icon');
+        if (qCorrect >= 8) {
+          iconEl.textContent = '🏛️';
+          titleEl.textContent = '大英博物馆级上古史大师！';
+          descEl.textContent = '你精准避开了所有易混陷阱，对两河、埃及、古印度与文明底座的脉络了如指掌。';
+        } else if (qCorrect >= 5) {
+          iconEl.textContent = '📜';
+          titleEl.textContent = '资深文明考古学者';
+          descEl.textContent = '掌握了大部分核心脉络！再刷一局，冲刺满分并点亮「腓尼基商船印章」吧。';
+        } else {
+          iconEl.textContent = '🧭';
+          titleEl.textContent = '初出茅庐的时光探险家';
+          descEl.textContent = '上古史的易混点最考验细节，结合每题解析再来一局很快就能通关！';
+        }
+        return;
+      }
+
+      stage.classList.remove('hidden');
+      result.classList.add('hidden');
+      qLocked = false;
+
+      const item = QUIZ_DATA[qIdx];
+      document.getElementById('quiz-progress-text').textContent = `第 ${qIdx + 1} / ${QUIZ_DATA.length} 题`;
+      document.getElementById('quiz-score').textContent = qScore;
+      document.getElementById('quiz-bar').style.width = `${((qIdx + 1) / QUIZ_DATA.length) * 100}%`;
+      document.getElementById('quiz-hearts').textContent = getMoodEmojis(qHearts);
+
+      const streakEl = document.getElementById('quiz-streak');
+      if (qStreak >= 2) {
+        streakEl.textContent = `🔥 ${qStreak}连击`;
+        streakEl.classList.remove('hidden');
+      } else {
+        streakEl.classList.add('hidden');
+      }
+
+      const eraBadge = document.getElementById('quiz-era-badge');
+      eraBadge.textContent = item.era;
+      eraBadge.style.backgroundColor = item.eraColor;
+      document.getElementById('quiz-tag').textContent = item.tag;
+      document.getElementById('quiz-question').textContent = item.q;
+
+      const optWrap = document.getElementById('quiz-options');
+      const letters = ['A', 'B', 'C', 'D'];
+      optWrap.innerHTML = item.options.map((txt, i) => `
+        <button type="button" data-idx="${i}" class="option-btn text-left p-4 rounded-2xl bg-[#fcf9f2] border-2 border-amber-900/15 flex items-start gap-3">
+          <span class="w-7 h-7 rounded-lg bg-[#ece2ce] text-[#3a2f25] font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">${letters[i]}</span>
+          <span class="text-sm sm:text-[15px] font-medium text-[#231b15] leading-snug">${txt}</span>
+        </button>
+      `).join('');
+
+      optWrap.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', () => handleQuizAnswer(Number(btn.dataset.idx)));
+      });
+
+      document.getElementById('quiz-feedback').classList.add('hidden');
+    }
+
+    function handleQuizAnswer(chosen) {
+      if (qLocked) return;
+      qLocked = true;
+      const item = QUIZ_DATA[qIdx];
+      const buttons = document.querySelectorAll('#quiz-options button');
+      const isRight = chosen === item.ans;
+
+      buttons.forEach((btn, i) => {
+        btn.disabled = true;
+        if (i === item.ans) {
+          btn.classList.remove('border-amber-900/15', 'bg-[#fcf9f2]');
+          btn.classList.add('border-emerald-600', 'bg-emerald-50');
+        } else if (i === chosen && !isRight) {
+          btn.classList.remove('border-amber-900/15', 'bg-[#fcf9f2]');
+          btn.classList.add('border-rose-500', 'bg-rose-50');
+        } else {
+          btn.classList.add('opacity-55');
+        }
+      });
+
+      const fb = document.getElementById('quiz-feedback');
+      const fbTitle = document.getElementById('quiz-fb-title');
+      const fbText = document.getElementById('quiz-fb-text');
+
+      if (isRight) {
+        qStreak++;
+        qCorrect++;
+        const pts = 10 + (qStreak >= 2 ? (qStreak - 1) * 2 : 0);
+        qScore += pts;
+        SFX.correct();
+        fb.className = 'mt-5 rounded-2xl p-4 border bg-emerald-50/90 border-emerald-300 animate-pop';
+        fbTitle.className = 'font-bold text-base mb-1 text-emerald-800';
+        fbTitle.textContent = `✅ 回答正确！+${pts} 分`;
+      } else {
+        qStreak = 0;
+        qHearts--;
+        SFX.wrong();
+        fb.className = 'mt-5 rounded-2xl p-4 border bg-rose-50/90 border-rose-300 animate-pop';
+        fbTitle.className = 'font-bold text-base mb-1 text-rose-800';
+        fbTitle.textContent = '😅 差一点！笑脸变表情啦';
+      }
+      fbText.textContent = item.explain;
+      fb.classList.remove('hidden');
+
+      document.getElementById('quiz-score').textContent = qScore;
+      document.getElementById('quiz-hearts').textContent = getMoodEmojis(Math.max(0, qHearts));
+      document.getElementById('btn-quiz-next').textContent = (qIdx === QUIZ_DATA.length - 1 || qHearts <= 0) ? '查看成绩 →' : '下一题 →';
+    }
+
+    function restartQuiz() {
+      SFX.click();
+      qIdx = 0; qScore = 0; qCorrect = 0; qStreak = 0; qHearts = 3; qLocked = false;
+      renderQuiz();
+    }
+
+    // =========================================================================
+    // 4. MODE 2 DATA & LOGIC — 时光拼图 (Timeline Builder)
+    // =========================================================================
+    const PUZZLES = {
+      a: {
+        title: '关卡一：两河流域五朝更迭（按从早到晚排列）',
+        hint: '口诀提示：下游苏美尔最先建城 → 萨尔贡阿卡德征服 → 古巴比伦汉谟拉比统一 → 北部亚述铁血崛起 → 新巴比伦联米底灭亚述。',
+        cards: [
+          { id: 'sumer', name: '苏美尔 Sumer', sub: '下游南部率先建城邦，楔形文字与六十进制' },
+          { id: 'akkad', name: '阿卡德 Akkad', sub: '萨尔贡征服苏美尔，首个跨民族帝国' },
+          { id: 'oldbab', name: '古巴比伦 Old Babylon', sub: '阿莫里人统一两河，《汉谟拉比法典》' },
+          { id: 'assyria', name: '亚述 Assyria', sub: '北部崛起四处征伐，兼建泥板图书馆' },
+          { id: 'neobab', name: '新巴比伦 Neo-Babylon', sub: '尼布甲尼撒二世空中花园，终亡于波斯' }
+        ]
+      },
+      b: {
+        title: '关卡二：跨文明大事件演进（按时间与逻辑先后排列）',
+        hint: '提示：石器人人可得最早 → 哈拉帕约前2600年兴起 → 雅利安约前1500年过开伯尔山口 → 新王国与赫梯卡迭石和约 → 波斯最终吞并新巴比伦与埃及。',
+        cards: [
+          { id: 'stone', name: '石器时代 Stone', sub: '石材随处可得，工具普及、权力分散' },
+          { id: 'harappa', name: '哈拉帕双城 ~2600 BCE', sub: '印度河本土城市文明，街道规整有下水道' },
+          { id: 'aryan', name: '雅利安迁入 ~1500 BCE', sub: '经开伯尔山口入南亚，渐成种姓制度' },
+          { id: 'kadesh', name: '卡迭石和约 New Kingdom', sub: '古埃及与赫梯争霸，签现存最早和平条约' },
+          { id: 'persia', name: '波斯帝国一统 Persia', sub: '灭新巴比伦、长期吞并埃及为行省' }
+        ]
+      }
+    };
+
+    let currentPuzzleKey = 'a';
+    let tlPlaced = [];
+    let tlBank = [];
+    let tlChecked = false;
+
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      // Guarantee it's not already completely solved
+      if (a.every((x, idx) => x.id === arr[idx].id) && a.length > 1) {
+        [a[0], a[1]] = [a[1], a[0]];
+      }
+      return a;
+    }
+
+    function loadPuzzle(key) {
+      currentPuzzleKey = key;
+      const pz = PUZZLES[key];
+      tlPlaced = new Array(pz.cards.length).fill(null);
+      tlBank = shuffle(pz.cards);
+      tlChecked = false;
+
+      document.getElementById('btn-puzzle-a').className = key === 'a'
+        ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-[#1e4d7b] text-white transition'
+        : 'px-3 py-1.5 rounded-lg text-xs font-bold bg-[#ece2ce] text-[#3a2f25] transition';
+      document.getElementById('btn-puzzle-b').className = key === 'b'
+        ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-[#1e4d7b] text-white transition'
+        : 'px-3 py-1.5 rounded-lg text-xs font-bold bg-[#ece2ce] text-[#3a2f25] transition';
+
+      document.getElementById('tl-puzzle-title').textContent = pz.title;
+      document.getElementById('tl-status-pill').textContent = '待排序';
+      document.getElementById('tl-feedback').classList.add('hidden');
+      renderTimeline();
+    }
+
+    function renderTimeline() {
+      const pz = PUZZLES[currentPuzzleKey];
+      const slotsEl = document.getElementById('tl-slots');
+      slotsEl.innerHTML = tlPlaced.map((card, i) => {
+        if (!card) {
+          return `
+            <div class="rounded-2xl border-2 border-dashed border-amber-900/20 bg-[#f5efe2]/60 p-3 min-h-[108px] flex flex-col items-center justify-center text-center">
+              <span class="w-6 h-6 rounded-full bg-[#ece2ce] text-[#6b5c4d] text-xs font-bold flex items-center justify-center mb-1">${i + 1}</span>
+              <span class="text-xs text-[#8a7a68]">点击下方卡片放入</span>
+            </div>
+          `;
+        }
+        let borderCls = 'border-[#1e4d7b] bg-[#fcf9f2]';
+        let badge = '';
+        if (tlChecked) {
+          const ok = card.id === pz.cards[i].id;
+          borderCls = ok ? 'border-emerald-600 bg-emerald-50' : 'border-rose-500 bg-rose-50';
+          badge = ok ? ' ✅' : ' ❌';
+        }
+        return `
+          <button type="button" data-slot="${i}" class="text-left rounded-2xl border-2 ${borderCls} p-3 min-h-[108px] flex flex-col justify-between transition hover:opacity-90">
+            <div class="flex items-center justify-between gap-1">
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-[#18212e] text-[#f2cc7e]">0${i + 1}${badge}</span>
+              <span class="text-[10px] text-[#7a6b5c]">点击退回</span>
+            </div>
+            <div class="mt-2">
+              <div class="font-bold text-xs sm:text-sm text-[#18212e] leading-tight">${card.name}</div>
+              <div class="text-[11px] text-[#5d5044] mt-1 leading-snug">${card.sub}</div>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      slotsEl.querySelectorAll('button[data-slot]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.dataset.slot);
+          const removed = tlPlaced[idx];
+          if (removed) {
+            SFX.click();
+            tlPlaced[idx] = null;
+            tlBank.push(removed);
+            tlChecked = false;
+            document.getElementById('tl-feedback').classList.add('hidden');
+            renderTimeline();
+          }
+        });
+      });
+
+      const bankEl = document.getElementById('tl-bank');
+      if (tlBank.length === 0) {
+        bankEl.innerHTML = `<div class="col-span-full text-center text-xs text-[#6b5c4d] py-3 bg-[#f5efe2] rounded-xl">所有卡片已放入时间轴，点击「验证时间轴」检验结果吧！</div>`;
+      } else {
+        bankEl.innerHTML = tlBank.map((card, i) => `
+          <button type="button" data-bank="${i}" class="option-btn text-left rounded-2xl p-3 bg-[#fcf9f2] border border-amber-900/20 shadow-xs">
+            <div class="font-bold text-sm text-[#18212e]">${card.name}</div>
+            <div class="text-xs text-[#5d5044] mt-0.5">${card.sub}</div>
+          </button>
+        `).join('');
+
+        bankEl.querySelectorAll('button[data-bank]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const bIdx = Number(btn.dataset.bank);
+            const emptyIdx = tlPlaced.findIndex(x => x === null);
+            if (emptyIdx !== -1) {
+              SFX.click();
+              tlPlaced[emptyIdx] = tlBank.splice(bIdx, 1)[0];
+              tlChecked = false;
+              document.getElementById('tl-feedback').classList.add('hidden');
+              renderTimeline();
+            }
+          });
+        });
+      }
+    }
+
+    function checkTimeline() {
+      const pz = PUZZLES[currentPuzzleKey];
+      const fb = document.getElementById('tl-feedback');
+      if (tlPlaced.some(x => x === null)) {
+        SFX.wrong();
+        fb.className = 'rounded-2xl p-4 text-sm bg-amber-50 border border-amber-300 text-amber-900 animate-pop';
+        fb.textContent = '⏳ 还有空位没填满哦，请先把所有历史卡片放入时间轴！';
+        fb.classList.remove('hidden');
+        return;
+      }
+      tlChecked = true;
+      const rightCount = tlPlaced.filter((c, i) => c.id === pz.cards[i].id).length;
+      renderTimeline();
+
+      if (rightCount === pz.cards.length) {
+        SFX.correct();
+        document.getElementById('tl-status-pill').textContent = '🎉 全部正确';
+        fb.className = 'rounded-2xl p-4 text-sm bg-emerald-50 border border-emerald-300 text-emerald-900 font-medium animate-pop';
+        fb.textContent = '🎉 完美通关！时间线严丝合缝，历史脉络已经被你牢牢拿捏！';
+        unlockRelic('egypt');
+      } else {
+        SFX.wrong();
+        document.getElementById('tl-status-pill').textContent = `对 ${rightCount}/${pz.cards.length}`;
+        fb.className = 'rounded-2xl p-4 text-sm bg-rose-50 border border-rose-300 text-rose-900 animate-pop';
+        fb.textContent = `目前有 ${rightCount} 个位置正确（标 ✅），点击标 ❌ 的卡片退回并调整顺序再试一次！`;
+      }
+      fb.classList.remove('hidden');
+    }
+
+    // =========================================================================
+    // 5. MODE 3 DATA & LOGIC — 文明掌舵人 (Ruler's Dilemma)
+    // =========================================================================
+    const DILEMMAS = [
+      {
+        role: '腓尼基城邦执政官 · Phoenicia',
+        title: '铁血亚述大军兵临城下',
+        desc: '推罗与西顿没有强大陆军，如今亚述大军压境。你会如何为城邦续命？',
+        choices: [
+          {
+            label: '向亚述纳贡称臣，换取海上商贸自治权',
+            delta: { power: -5, trade: +22, legacy: +15 },
+            echo: '【真实历史选择】腓尼基城邦选择纳贡附庸以保住商贸自治，商船继续纵横地中海，把字母传遍西方。'
+          },
+          {
+            label: '拒绝纳贡，拼死与亚述展开陆地决战',
+            delta: { power: -22, trade: -18, legacy: -5 },
+            echo: '【历史对照】分散的商业城邦缺乏统一王权与强大陆军，硬拼陆战极易重创赖以生存的港口网络。'
+          }
+        ]
+      },
+      {
+        role: '哈拉帕城市总规划师 · Indus Valley',
+        title: '国库充裕，城邦该如何大兴土木？',
+        desc: '印度河双子大城日渐繁华，长老们正在争论把烧制好的标准红砖用在哪里。',
+        choices: [
+          {
+            label: '统一砖尺寸、规划横平竖直街道，家家通下水道',
+            delta: { power: +5, trade: +12, legacy: +22 },
+            echo: '【真实历史选择】哈拉帕与摩亨佐-达罗几乎看不到大型王宫与宏伟神庙，却以极度整洁的城市规划与排水系统震惊后世。'
+          },
+          {
+            label: '修建摩天巨型王宫与神庙以彰显神权',
+            delta: { power: +15, trade: -10, legacy: -5 },
+            echo: '【历史对照】那是古埃及金字塔与两河神庙的路线；哈拉帕文明走出了一条截然不同的务实市政之路。'
+          }
+        ]
+      },
+      {
+        role: '地中海腓尼基大商贾 · Byblos Port',
+        title: '跨海记账太慢，文字该如何改革？',
+        desc: '苏美尔楔形文字与埃及圣书体符号繁多，水手与商贩根本学不会，全被书吏垄断。',
+        choices: [
+          {
+            label: '剥离纯语音，把符号精简到二十余个字母',
+            delta: { power: +5, trade: +20, legacy: +25 },
+            echo: '【真实历史选择】腓尼基字母成为文字史分水岭：培训成本暴跌、打破书吏垄断，商港比布鲁斯 (Byblos) 更成为希腊语“书”的词源！'
+          },
+          {
+            label: '继续雇佣专业书吏抄写复杂意音文字',
+            delta: { power: +8, trade: -12, legacy: -10 },
+            echo: '【历史对照】意音文字各成孤岛，高昂的学习门槛会让跨海贸易效率大打折扣。'
+          }
+        ]
+      },
+      {
+        role: '古巴比伦之王 · Hammurabi',
+        title: '统一两河之后，如何建立秩序？',
+        desc: '阿莫里人刚统一两河流域，各地城邦旧习不一、纠纷频发。',
+        choices: [
+          {
+            label: '颁布《汉谟拉比法典》，以等级神授法律定分止争',
+            delta: { power: +20, trade: +10, legacy: +20 },
+            echo: '【真实历史选择】汉谟拉比以成文法典确立统治秩序，成为古巴比伦最具辨识度的文明印记。'
+          },
+          {
+            label: '任由各城邦沿用口头习惯，不做统一规范',
+            delta: { power: -15, trade: -8, legacy: -10 },
+            echo: '【历史对照】缺乏统一成文法约束，刚整合的两河版图将很快重回割据。'
+          }
+        ]
+      },
+      {
+        role: '波斯帝国统治者 · Persia',
+        title: '征服两河与犹大族群后的宗教政策',
+        desc: '你本人信奉光明与黑暗对立的二元教，面对被征服的巴比伦与犹太族群，你决定？',
+        choices: [
+          {
+            label: '自身坚守二元教，但对被征服族群采取宗教宽容',
+            delta: { power: +15, trade: +12, legacy: +20 },
+            echo: '【真实历史选择】波斯的宽容统治换来帝国稳定，且让巴比伦归回后的犹太文献吸收了天使、撒旦与末日审判等波斯观念。'
+          },
+          {
+            label: '强令全境废除原有信仰，一律改宗',
+            delta: { power: -18, trade: -12, legacy: -12 },
+            echo: '【历史对照】高压宗教同化极易激起各地起义，也会阻断一神教与波斯二元论的跨文明思想交流。'
+          }
+        ]
+      },
+      {
+        role: '古埃及新王国法老 · New Kingdom',
+        title: '北方「海上民族」大举压境！',
+        desc: '地中海方向涌来大批海上民族，尼罗河三角洲危在旦夕。',
+        choices: [
+          {
+            label: '倾举国之力死守三角洲，保住本土后向内收缩',
+            delta: { power: -12, trade: -5, legacy: +18 },
+            echo: '【真实历史选择】埃及惨胜海上民族，虽保住文明火种，但从此国力暴跌、无力再向外争霸，成为帝国时代的终点。'
+          },
+          {
+            label: '主动放弃三角洲，退守上游沙漠',
+            delta: { power: -25, trade: -20, legacy: -15 },
+            echo: '【历史对照】失去肥沃的三角洲与出海口，古埃及将迅速失去立国之本。'
+          }
+        ]
+      }
+    ];
+
+    let dilIdx = 0;
+    let dilStats = { power: 50, trade: 50, legacy: 50 };
+    let dilLocked = false;
+
+    function clampStat(v) { return Math.max(0, Math.min(100, v)); }
+
+    function updateMeters() {
+      ['power', 'trade', 'legacy'].forEach(k => {
+        document.getElementById(`stat-${k}-val`).textContent = dilStats[k];
+        document.getElementById(`stat-${k}-bar`).style.width = `${dilStats[k]}%`;
+      });
+    }
+
+    function renderDilemma() {
+      const stage = document.getElementById('dilemma-stage');
+      const res = document.getElementById('dilemma-result');
+      updateMeters();
+
+      if (dilIdx >= DILEMMAS.length) {
+        stage.classList.add('hidden');
+        res.classList.remove('hidden');
+        unlockRelic('india');
+        const avg = Math.round((dilStats.power + dilStats.trade + dilStats.legacy) / 3);
+        const titleEl = document.getElementById('dil-rank-title');
+        const descEl = document.getElementById('dil-rank-desc');
+        if (avg >= 68) {
+          titleEl.textContent = '✨ 千古明君 · 文明奠基者';
+          descEl.textContent = `你的综合执政评分高达 ${avg} 分！你在国力、商贸与文明传承之间拿捏得恰到好处，完美复现了上古智者的关键抉择。`;
+        } else if (avg >= 48) {
+          titleEl.textContent = '⚖️ 稳健守成之主';
+          descEl.textContent = `综合评分 ${avg} 分。你稳住了文明基本盘，再试试不同选项，看看历史走向会有哪些意想不到的变化！`;
+        } else {
+          titleEl.textContent = '🌪️ 乱世冒险家';
+          descEl.textContent = `综合评分 ${avg} 分。你的激进路线改写了历史剧本，虽然代价不小，但也亲身体验了上古生存的残酷博弈！`;
+        }
+        return;
+      }
+
+      stage.classList.remove('hidden');
+      res.classList.add('hidden');
+      dilLocked = false;
+
+      const d = DILEMMAS[dilIdx];
+      document.getElementById('dil-role').textContent = d.role;
+      document.getElementById('dil-step').textContent = `抉择 ${dilIdx + 1} / ${DILEMMAS.length}`;
+      document.getElementById('dil-title').textContent = d.title;
+      document.getElementById('dil-desc').textContent = d.desc;
+
+      const wrap = document.getElementById('dil-choices');
+      wrap.innerHTML = d.choices.map((c, i) => `
+        <button type="button" data-choice="${i}" class="option-btn text-left p-4 rounded-2xl bg-[#fcf9f2] border-2 border-amber-900/15 hover:border-[#a6721c]">
+          <div class="text-xs font-bold text-[#a6721c] mb-1">决策 ${i === 0 ? 'A' : 'B'}</div>
+          <div class="text-sm sm:text-base font-bold text-[#18212e] leading-snug">${c.label}</div>
+        </button>
+      `).join('');
+
+      wrap.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', () => handleDilemmaChoice(Number(btn.dataset.choice)));
+      });
+      document.getElementById('dil-outcome').classList.add('hidden');
+    }
+
+    function handleDilemmaChoice(cIdx) {
+      if (dilLocked) return;
+      dilLocked = true;
+      const d = DILEMMAS[dilIdx];
+      const choice = d.choices[cIdx];
+
+      dilStats.power = clampStat(dilStats.power + choice.delta.power);
+      dilStats.trade = clampStat(dilStats.trade + choice.delta.trade);
+      dilStats.legacy = clampStat(dilStats.legacy + choice.delta.legacy);
+      updateMeters();
+
+      const totalDelta = choice.delta.power + choice.delta.trade + choice.delta.legacy;
+      if (totalDelta >= 0) SFX.correct(); else SFX.wrong();
+
+      document.querySelectorAll('#dil-choices button').forEach((btn, i) => {
+        btn.disabled = true;
+        if (i === cIdx) {
+          btn.classList.add('border-[#18212e]', 'bg-[#f5efe2]');
+        } else {
+          btn.classList.add('opacity-50');
+        }
+      });
+
+      const fmt = (n) => (n >= 0 ? `+${n}` : `${n}`);
+      document.getElementById('dil-outcome-badge').textContent =
+        `属性变动：国力 ${fmt(choice.delta.power)} · 商贸 ${fmt(choice.delta.trade)} · 传承 ${fmt(choice.delta.legacy)}`;
+      document.getElementById('dil-outcome-text').textContent = choice.echo;
+      document.getElementById('dil-outcome').classList.remove('hidden');
+      document.getElementById('btn-dil-next').textContent = dilIdx === DILEMMAS.length - 1 ? '揭晓执政称号 →' : '下一场抉择 →';
+    }
+
+    function restartDilemma() {
+      SFX.click();
+      dilIdx = 0;
+      dilStats = { power: 50, trade: 50, legacy: 50 };
+      renderDilemma();
+    }
+
+    // =========================================================================
+    // 6. Tab Navigation & Event Wiring
+    // =========================================================================
+    function switchMode(mode) {
+      SFX.click();
+      ['detective', 'timeline', 'dilemma'].forEach(m => {
+        const tab = document.getElementById(`tab-${m}`);
+        const view = document.getElementById(`view-${m}`);
+        if (m === mode) {
+          tab.classList.add('active');
+          tab.classList.remove('text-[#4a3e33]');
+          view.classList.remove('hidden');
+        } else {
+          tab.classList.remove('active');
+          tab.classList.add('text-[#4a3e33]');
+          view.classList.add('hidden');
+        }
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      saveRelics();
+      renderQuiz();
+      loadPuzzle('a');
+      renderDilemma();
+
+      document.getElementById('tab-detective').addEventListener('click', () => switchMode('detective'));
+      document.getElementById('tab-timeline').addEventListener('click', () => switchMode('timeline'));
+      document.getElementById('tab-dilemma').addEventListener('click', () => switchMode('dilemma'));
+
+      document.getElementById('btn-quiz-next').addEventListener('click', () => { SFX.click(); qIdx++; renderQuiz(); });
+      document.getElementById('btn-quiz-restart').addEventListener('click', restartQuiz);
+      document.getElementById('btn-quiz-again').addEventListener('click', restartQuiz);
+      document.getElementById('btn-goto-timeline').addEventListener('click', () => switchMode('timeline'));
+
+      document.getElementById('btn-puzzle-a').addEventListener('click', () => { SFX.click(); loadPuzzle('a'); });
+      document.getElementById('btn-puzzle-b').addEventListener('click', () => { SFX.click(); loadPuzzle('b'); });
+      document.getElementById('btn-tl-reset').addEventListener('click', () => { SFX.click(); loadPuzzle(currentPuzzleKey); });
+      document.getElementById('btn-tl-check').addEventListener('click', checkTimeline);
+      document.getElementById('btn-tl-hint').addEventListener('click', () => {
+        SFX.click();
+        const fb = document.getElementById('tl-feedback');
+        fb.className = 'rounded-2xl p-4 text-sm bg-amber-50 border border-amber-300 text-amber-900 animate-pop';
+        fb.textContent = '💡 ' + PUZZLES[currentPuzzleKey].hint;
+        fb.classList.remove('hidden');
+      });
+
+      document.getElementById('btn-dil-next').addEventListener('click', () => { SFX.click(); dilIdx++; renderDilemma(); });
+      document.getElementById('btn-dil-restart').addEventListener('click', restartDilemma);
+
+      const modal = document.getElementById('relic-modal');
+      const openRelics = () => { SFX.click(); renderRelicModal(); modal.classList.remove('hidden'); };
+      document.getElementById('btn-relics').addEventListener('click', openRelics);
+      document.getElementById('btn-open-relics-end').addEventListener('click', openRelics);
+      document.getElementById('btn-close-relics').addEventListener('click', () => { SFX.click(); modal.classList.add('hidden'); });
+      modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.add('hidden'); });
+
+      document.getElementById('btn-mute').addEventListener('click', (e) => {
+        const isMuted = SFX.toggle();
+        e.currentTarget.textContent = isMuted ? '🔇' : '🔊';
+        showToast(isMuted ? '已静音' : '已开启古风音效');
+      });
+    });
+  </script>
+</body>
+</html>
