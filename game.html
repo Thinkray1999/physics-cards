@@ -92,8 +92,8 @@
           </svg>
         </div>
         <div class="truncate">
-          <div class="text-[11px] tracking-widest uppercase text-[#f2cc7e] font-semibold">Ancient Civilizations Quest</div>
-          <h1 class="font-serif-title text-lg sm:text-xl font-bold leading-tight truncate">上古文明时光局 · 互动小游戏</h1>
+          <div class="text-[11px] tracking-widest uppercase text-[#f2cc7e] font-semibold">Ancient &amp; Classical Civilizations Quest</div>
+          <h1 class="font-serif-title text-lg sm:text-xl font-bold leading-tight truncate">上古与古典文明时光局 · 互动小游戏</h1>
         </div>
       </div>
 
@@ -101,7 +101,7 @@
         <button id="btn-relics" type="button" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/35 text-xs sm:text-sm font-medium text-[#f2cc7e] transition">
           <span>🏺</span>
           <span>印章图鉴</span>
-          <span id="relic-count-badge" class="px-1.5 py-0.5 rounded-full bg-[#f2cc7e] text-[#18212e] text-xs font-bold">0/4</span>
+          <span id="relic-count-badge" class="px-1.5 py-0.5 rounded-full bg-[#f2cc7e] text-[#18212e] text-xs font-bold">0/8</span>
         </button>
         <button id="btn-mute" type="button" aria-label="切换音效" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-base transition" title="开关古风音效">
           🔊
@@ -133,6 +133,16 @@
     <!-- MODE 1: 文明大侦探 (Artifact & Fact Detective Quiz)        -->
     <!-- ========================================================= -->
     <section id="view-detective" class="space-y-4">
+      <!-- Era Filter Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="text-xs font-bold text-[#5d5044]">选择题库范围 · Select Era</div>
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button id="btn-qera-all" type="button" class="px-3 py-1 rounded-full text-xs font-bold bg-[#18212e] text-[#f2cc7e] transition">全部 (18题)</button>
+          <button id="btn-qera-ancient" type="button" class="px-3 py-1 rounded-full text-xs font-bold bg-[#ece2ce] text-[#3a2f25] transition">上古时代 (10题)</button>
+          <button id="btn-qera-classical" type="button" class="px-3 py-1 rounded-full text-xs font-bold bg-[#ece2ce] text-[#3a2f25] transition">✨ 古典时代 (8题)</button>
+        </div>
+      </div>
+
       <!-- Status Strip -->
       <div class="relic-card rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-4">
@@ -215,9 +225,12 @@
           <h2 class="font-serif-title text-lg font-bold text-[#18212e]">时光拼图 · Dynastic Timeline Builder</h2>
           <p class="text-xs text-[#5d5044]">点击下方打乱的历史卡片，按从早到晚顺序排入时间轴；点击已放入的卡片可退回。</p>
         </div>
-        <div class="flex items-center gap-2">
-          <button id="btn-puzzle-a" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-[#1e4d7b] text-white transition">关卡一：两河五朝</button>
-          <button id="btn-puzzle-b" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-[#ece2ce] text-[#3a2f25] transition">关卡二：跨文明演进</button>
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button id="btn-puzzle-a" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-[#1e4d7b] text-white transition">① 两河五朝</button>
+          <button id="btn-puzzle-b" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-[#ece2ce] text-[#3a2f25] transition">② 上古跨文明</button>
+          <button id="btn-puzzle-c" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-[#ece2ce] text-[#3a2f25] transition">③ 希腊与马其顿</button>
+          <button id="btn-puzzle-d" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-[#ece2ce] text-[#3a2f25] transition">④ 罗马共和到帝国</button>
+          <button id="btn-puzzle-e" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-[#ece2ce] text-[#3a2f25] transition">⑤ 游牧与西罗马</button>
         </div>
       </div>
 
@@ -253,6 +266,15 @@
     <!-- MODE 3: 文明掌舵人 (Ruler's Dilemma — Reigns Style)         -->
     <!-- ========================================================= -->
     <section id="view-dilemma" class="hidden space-y-4">
+      <!-- Dilemma Era Switcher -->
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="text-xs font-bold text-[#5d5044]">选择执政剧本 · Choose Scenario Pack</div>
+        <div class="flex items-center gap-1.5">
+          <button id="btn-dera-ancient" type="button" class="px-3 py-1 rounded-full text-xs font-bold bg-[#18212e] text-[#f2cc7e] transition">上古剧本 (6场)</button>
+          <button id="btn-dera-classical" type="button" class="px-3 py-1 rounded-full text-xs font-bold bg-[#ece2ce] text-[#3a2f25] transition">✨ 古典剧本 (5场)</button>
+        </div>
+      </div>
+
       <!-- Resource Meters -->
       <div class="relic-card rounded-2xl p-4 grid grid-cols-3 gap-3 sm:gap-5">
         <div>
@@ -324,7 +346,7 @@
     </footer>
     <div class="mt-4 text-center space-y-1 select-none">
       <div class="text-[11px] tracking-[0.25em] uppercase text-[#8a6838]/70 font-semibold">
-        ✦ Mesopotamia · Ancient Egypt · Indus Valley · Phoenicia ✦
+        ✦ Mesopotamia · Egypt · Indus · Greece &amp; Macedon · Rome · Eurasian Steppe ✦
       </div>
       <div class="text-[11px] tracking-wider text-[#6b5c4d]/80">
         © 2026 Thinkray. All rights reserved.
@@ -419,7 +441,7 @@
         <button id="btn-close-relics" type="button" class="w-8 h-8 rounded-full bg-[#ece2ce] hover:bg-[#dfd2b6] flex items-center justify-center font-bold text-[#3a2f25]">✕</button>
       </div>
       <div id="relic-grid" class="grid grid-cols-2 gap-3 mb-4"></div>
-      <p class="text-xs text-[#6b5c4d] text-center">游玩「文明大侦探」「时光拼图」「文明掌舵人」即可陆续点亮四枚文明印章。</p>
+      <p class="text-xs text-[#6b5c4d] text-center">游玩「文明大侦探」「时光拼图」「文明掌舵人」即可陆续点亮全部八枚上古与古典文明印章。</p>
     </div>
   </div>
 
@@ -518,6 +540,38 @@
         color: '#1a656b',
         hint: '在「文明大侦探」取得 80 分以上解锁',
         svg: `<svg viewBox="0 0 48 48" class="w-11 h-11"><circle cx="24" cy="24" r="20" fill="#1a656b"/><path d="M12 29c4 5 20 5 24 0H12z" fill="#f2cc7e"/><path d="M24 12v15M24 13c7 2 9 8 7 13h-7V13z" fill="#fcf9f2" stroke="#f2cc7e" stroke-width="1.5"/></svg>`
+      },
+      {
+        id: 'classical_greece',
+        name: '马其顿太阳徽章',
+        en: 'Macedonian Starburst',
+        color: '#6e2346',
+        hint: '完成古典时代「时光拼图」关卡三或四解锁',
+        svg: `<svg viewBox="0 0 48 48" class="w-11 h-11"><circle cx="24" cy="24" r="20" fill="#6e2346"/><circle cx="24" cy="24" r="5" fill="#f2cc7e"/><path d="M24 8v6M24 34v6M8 24h6M34 24h6M13 13l4 4M31 31l4 4M35 13l-4 4M17 31l-4 4" stroke="#f2cc7e" stroke-width="2.4" stroke-linecap="round"/></svg>`
+      },
+      {
+        id: 'classical_rome',
+        name: '罗马帝国金鹰印章',
+        en: 'Roman Imperial Aquila',
+        color: '#7a1c1c',
+        hint: '在「古典时代」题库答对至少 4 题解锁',
+        svg: `<svg viewBox="0 0 48 48" class="w-11 h-11"><circle cx="24" cy="24" r="20" fill="#7a1c1c"/><path d="M11 20c5-3 9-1 13 3 4-4 8-6 13-3-2 6-6 9-11 9h-4c-5 0-9-3-11-9z" fill="#f2cc7e"/><circle cx="24" cy="17" r="3.2" fill="#fcf9f2"/><path d="M17 33h14" stroke="#f2cc7e" stroke-width="2.4" stroke-linecap="round"/></svg>`
+      },
+      {
+        id: 'classical_india',
+        name: '古典印度法轮印章',
+        en: 'Dharmachakra Seal',
+        color: '#5c2a5a',
+        hint: '完成「文明掌舵人 · 古典剧本」解锁',
+        svg: `<svg viewBox="0 0 48 48" class="w-11 h-11"><circle cx="24" cy="24" r="20" fill="#5c2a5a"/><circle cx="24" cy="24" r="12" fill="none" stroke="#f2cc7e" stroke-width="2.5"/><circle cx="24" cy="24" r="3.2" fill="#f2cc7e"/><path d="M24 12v24M12 24h24M15.5 15.5l17 17M32.5 15.5l-17 17" stroke="#f2cc7e" stroke-width="1.8"/></svg>`
+      },
+      {
+        id: 'classical_steppe',
+        name: '草原青铜金鹿印章',
+        en: 'Steppe Bronze Stag',
+        color: '#7d4e16',
+        hint: '完成「时光拼图」关卡五「游牧与西罗马」解锁',
+        svg: `<svg viewBox="0 0 48 48" class="w-11 h-11"><circle cx="24" cy="24" r="20" fill="#7d4e16"/><path d="M14 31c2-5 6-8 12-8 4 0 7-2 8-5" fill="none" stroke="#f2cc7e" stroke-width="2.6" stroke-linecap="round"/><path d="M29 19l-2-7M29 19l5-5M17 31l-2 5M27 25l3 9" stroke="#f2cc7e" stroke-width="2.2" stroke-linecap="round"/></svg>`
       }
     ];
 
@@ -710,10 +764,149 @@
         ],
         ans: 1,
         explain: '工具材质重塑权力归属：青铜卡锡矿催生王权，铁矿广布催生城邦步兵方阵；中国炼铁虽晚东地中海约千年，但凭高炉温直接跨入生铁时代。'
+      },
+      {
+        eraGroup: 'classical',
+        era: '古典时代 · 波斯 / 希腊 / 马其顿',
+        eraColor: '#6e2346',
+        tag: '地理与制度',
+        q: '关于古代马其顿王国与亚历山大帝国的迅速分裂，以下说法正确的是？',
+        options: [
+          '古代马其顿核心区等同于现代北马其顿共和国',
+          '马其顿属于希腊民主城邦，靠公民大会维持帝国运转',
+          '古代马其顿核心在今希腊北部；亚历山大帝国缺可妥协迭代的制度，逝世后立刻裂为三块',
+          '亚历山大东征最终止步于波斯高原，未能进入埃及'
+        ],
+        ans: 2,
+        explain: '古代马其顿是北方王权国家，核心在今希腊北部（≠ 现代北马其顿）；亚历山大降埃及、灭第一波斯并抵印度河，但纯靠武力缺乏制度韧性，逝世后立刻分裂为三块。'
+      },
+      {
+        eraGroup: 'classical',
+        era: '古典时代 · 波斯 / 希腊 / 马其顿',
+        eraColor: '#1e4d7b',
+        tag: '民主边界与伏笔',
+        q: '关于雅典民主与波斯帝国后续脉络，以下哪项准确？',
+        options: [
+          '雅典民主涵盖全体居民（含妇女与外邦人），适合大帝国治理',
+          '雅典民主仅限成年男性公民；后世萨珊波斯是最后一个前伊斯兰波斯帝国',
+          '希腊城邦在希波战争后长期整合为统一大帝国',
+          '阿契美尼德波斯灭亡后，波斯历史上再未复兴'
+        ],
+        ans: 1,
+        explain: '雅典民主排除奴隶、外邦人与妇女，是小规模城邦的产物；波斯后世多次复兴，萨珊波斯是最后一个前伊斯兰波斯帝国，后被阿拉伯人征服。'
+      },
+      {
+        eraGroup: 'classical',
+        era: '古典时代 · 古罗马',
+        eraColor: '#7a1c1c',
+        tag: '扩张路线',
+        q: '罗马从小城邦一步步将地中海变为内海，其扩张先后顺序正确的是？',
+        options: [
+          '同盟统一意大利 → 布匿战争胜迦太基 → 东征马其顿/希腊、重创塞琉古 → 吞并埃及托勒密',
+          '先吞并埃及托勒密 → 再与迦太基爆发布匿战争 → 最后统一意大利半岛',
+          '先征服马其顿与希腊 → 再统一意大利中部 → 最后击败迦太基',
+          '依靠纯海上贸易和平收购地中海沿岸所有王国'
+        ],
+        ans: 0,
+        explain: '罗马先凭同盟制度统一意大利半岛，再借布匿战争击败迦太基掌控西地中海，随后向东依次征服马其顿、希腊、重创塞琉古并吞并埃及托勒密王朝。'
+      },
+      {
+        eraGroup: 'classical',
+        era: '古典时代 · 古罗马',
+        eraColor: '#7a1c1c',
+        tag: '易混人物',
+        q: '关于凯撒 (Julius Caesar) 与屋大维 (Augustus) 的历史定位，以下区分最准确的是？',
+        options: [
+          '凯撒正式废除共和称帝，是罗马帝国第一位皇帝',
+          '屋大维是凯撒的亲生儿子，彻底摧毁了共和外壳',
+          '凯撒是共和框架内的独裁者；屋大维（凯撒甥孙兼养子）保留共和外壳建立元首制，是帝国第一位元首',
+          '两人共同缔造了罗马共和国的同盟制度'
+        ],
+        ans: 2,
+        explain: '凯撒并未正式推翻共和，属于共和框架内的独裁者；其甥孙兼养子屋大维经内战稳住局势，建立元首制并保留共和外壳，实际上开启了罗马帝国时代。'
+      },
+      {
+        eraGroup: 'classical',
+        era: '古典时代 · 古罗马',
+        eraColor: '#7a1c1c',
+        tag: '反常识核心',
+        q: '罗马帝国历经贤君也出现过残暴荒唐的皇帝，却不会因一个坏皇帝立刻崩溃，核心原因在于？',
+        options: [
+          '罗马皇帝完全没有任何实权',
+          '罗马靠行政、军队、税收、法律整套机制的韧性运转——个人是变量，制度框架才是常量',
+          '罗马疆域狭小且东西被沙漠完全隔绝',
+          '罗马完全照搬了希腊城邦不可更改的公民规则'
+        ],
+        ans: 1,
+        explain: '别把罗马兴衰简单归为“好皇帝兴国、昏君亡国”：支撑罗马长久运行的是持续妥协、吸纳与迭代出来的制度框架，当然这套韧性后期也有极限。'
+      },
+      {
+        eraGroup: 'classical',
+        era: '古典时代 · 古印度',
+        eraColor: '#5c2a5a',
+        tag: '轴心与对比',
+        q: '与希腊（城邦秩序）、罗马（国家制度）相比，古典印度文明最突出的特征是？',
+        options: [
+          '发展出比罗马更强大、持续迭代的大一统世俗政治制度',
+          '在固化种姓框架上迎来思想大爆发（佛陀质疑婆罗门特权），聚焦轮回、解脱与精神秩序，思想生命力强于世俗国家组织',
+          '佛教完全取代了本土婆罗门思想成为印度唯一信仰',
+          '佛陀比孔子、苏格拉底晚了一千多年才出现'
+        ],
+        ans: 1,
+        explain: '古典印度小国林立、政权更迭频繁，但在固化种姓基座上迎来轴心时代思想爆发（佛陀与孔子、苏格拉底、犹太先知大致同期）；佛教向外传播，本土婆罗门持续演化为印度教前身。'
+      },
+      {
+        eraGroup: 'classical',
+        era: '古典时代 · 欧亚草原游牧',
+        eraColor: '#7d4e16',
+        tag: '文明形态对比',
+        q: '横亘农耕文明北方的欧亚草原游牧族群，为何成为搅动古典世界格局的长期外部压力源？',
+        options: [
+          '他们建有比罗马更庞大的定居城市群与成文官僚法典',
+          '依靠部落与迅捷骑射，形成自东向西的挤压链条，持续骚扰消耗波斯、希腊与罗马北境国力',
+          '他们只活跃在南亚印度河与地中海南部沙漠',
+          '他们在古典时代一次战斗就直接彻底消灭了波斯与希腊'
+        ],
+        ans: 1,
+        explain: '游牧不靠城市与成文制度，靠部落与高速骑射；东端受压便向西迁移，持续逼迫南方定居农耕帝国投入巨额资源防御。'
+      },
+      {
+        eraGroup: 'classical',
+        era: '古典时代 · 欧亚草原游牧',
+        eraColor: '#7d4e16',
+        tag: '西罗马伏笔',
+        q: '西罗马帝国最终走向剧烈动荡与灭亡，与北方游牧冲击之间的因果链条是？',
+        options: [
+          '完全是游牧民族单方面直接攻占罗马城，与罗马内部无关',
+          '罗马内部矛盾堆积是内因，叠加游牧边境压力并逼迫日耳曼族群涌入占领西罗马，引发剧烈动荡',
+          '日耳曼族群与罗马结盟彻底封死了欧亚草原通道',
+          '古典时代结束后，欧亚草原通道从此归于平静再无大规模迁徙'
+        ],
+        ans: 1,
+        explain: '罗马内部积弊为内因，游牧持续边境施压并逼迫日耳曼涌入占领西罗马是叠加外压；而这条欧亚草原通道在中古时代还将上演更大规模的迁徙与征服。'
       }
     ];
 
+    let qEraFilter = 'all';
+    let activeQuizList = QUIZ_DATA;
     let qIdx = 0, qScore = 0, qCorrect = 0, qStreak = 0, qHearts = 3, qLocked = false;
+    function setQuizEra(era) {
+      qEraFilter = era;
+      activeQuizList = era === 'all'
+        ? QUIZ_DATA
+        : era === 'classical'
+          ? QUIZ_DATA.filter(x => x.eraGroup === 'classical')
+          : QUIZ_DATA.filter(x => x.eraGroup !== 'classical');
+      ['all', 'ancient', 'classical'].forEach(k => {
+        const b = document.getElementById(`btn-qera-${k}`);
+        if (b) {
+          b.className = k === era
+            ? 'px-3 py-1 rounded-full text-xs font-bold bg-[#18212e] text-[#f2cc7e] transition'
+            : 'px-3 py-1 rounded-full text-xs font-bold bg-[#ece2ce] text-[#3a2f25] transition';
+        }
+      });
+      restartQuiz();
+    }
     function getMoodEmojis(lives) {
       if (lives >= 3) return '😄😄😄';
       if (lives === 2) return '🙂🙂😅';
@@ -724,13 +917,14 @@
     function renderQuiz() {
       const stage = document.getElementById('quiz-stage');
       const result = document.getElementById('quiz-result');
-      if (qIdx >= QUIZ_DATA.length || qHearts <= 0) {
+      if (qIdx >= activeQuizList.length || qHearts <= 0) {
         stage.classList.add('hidden');
         result.classList.remove('hidden');
         document.getElementById('quiz-final-score').textContent = qScore;
-        document.getElementById('quiz-final-correct').textContent = `${qCorrect}/${QUIZ_DATA.length}`;
-        if (qCorrect >= 4) unlockRelic('mesopotamia');
+        document.getElementById('quiz-final-correct').textContent = `${qCorrect}/${activeQuizList.length}`;
+        if (qCorrect >= 4) unlockRelic(qEraFilter === 'classical' ? 'classical_rome' : 'mesopotamia');
         if (qScore >= 80) unlockRelic('foundations');
+        if (qEraFilter === 'all' && qCorrect >= 12) unlockRelic('classical_rome');
 
         const titleEl = document.getElementById('quiz-result-title');
         const descEl = document.getElementById('quiz-result-desc');
@@ -755,10 +949,10 @@
       result.classList.add('hidden');
       qLocked = false;
 
-      const item = QUIZ_DATA[qIdx];
-      document.getElementById('quiz-progress-text').textContent = `第 ${qIdx + 1} / ${QUIZ_DATA.length} 题`;
+      const item = activeQuizList[qIdx];
+      document.getElementById('quiz-progress-text').textContent = `第 ${qIdx + 1} / ${activeQuizList.length} 题`;
       document.getElementById('quiz-score').textContent = qScore;
-      document.getElementById('quiz-bar').style.width = `${((qIdx + 1) / QUIZ_DATA.length) * 100}%`;
+      document.getElementById('quiz-bar').style.width = `${((qIdx + 1) / activeQuizList.length) * 100}%`;
       document.getElementById('quiz-hearts').textContent = getMoodEmojis(qHearts);
 
       const streakEl = document.getElementById('quiz-streak');
@@ -794,7 +988,7 @@
     function handleQuizAnswer(chosen) {
       if (qLocked) return;
       qLocked = true;
-      const item = QUIZ_DATA[qIdx];
+      const item = activeQuizList[qIdx];
       const buttons = document.querySelectorAll('#quiz-options button');
       const isRight = chosen === item.ans;
 
@@ -837,7 +1031,7 @@
 
       document.getElementById('quiz-score').textContent = qScore;
       document.getElementById('quiz-hearts').textContent = getMoodEmojis(Math.max(0, qHearts));
-      document.getElementById('btn-quiz-next').textContent = (qIdx === QUIZ_DATA.length - 1 || qHearts <= 0) ? '查看成绩 →' : '下一题 →';
+      document.getElementById('btn-quiz-next').textContent = (qIdx === activeQuizList.length - 1 || qHearts <= 0) ? '查看成绩 →' : '下一题 →';
     }
 
     function restartQuiz() {
@@ -871,6 +1065,39 @@
           { id: 'kadesh', name: '卡迭石和约 New Kingdom', sub: '古埃及与赫梯争霸，签现存最早和平条约' },
           { id: 'persia', name: '波斯帝国一统 Persia', sub: '灭新巴比伦、长期吞并埃及为行省' }
         ]
+      },
+      c: {
+        title: '关卡三：波斯 · 希腊 · 马其顿演进链（从早到晚）',
+        hint: '提示：希腊小城邦民主 → 希波战争短暂联手 → 伯罗奔尼撒战争内耗 → 亚历山大东征灭第一波斯 → 缺乏制度韧性速裂三块。',
+        cards: [
+          { id: 'poleis', name: '希腊独立城邦 Poleis', sub: '雅典民主仅限成年男公民，适配小规模人群' },
+          { id: 'greco_persia', name: '希波战争抗波斯', sub: '希腊城邦战时短暂联手，顶住波斯西扩' },
+          { id: 'pelop', name: '伯罗奔尼撒内耗', sub: '雅典与斯巴达彼此消耗，无法长期整合' },
+          { id: 'alex', name: '亚历山大东征', sub: '马其顿控希腊，降埃及灭第一波斯抵印度河' },
+          { id: 'split3', name: '帝国速裂三块', sub: '纯武力缺乏可妥协迭代制度，逝世即瓦解' }
+        ]
+      },
+      d: {
+        title: '关卡四：罗马从城邦到帝国（按关键节点排列）',
+        hint: '提示：贵族平民斗争 → 同盟统意大利 → 布匿战争胜迦太基 → 向东征服继业者与埃及 → 凯撒独裁与屋大维元首制。',
+        cards: [
+          { id: 'struggle', name: '贵族平民斗争', sub: '持续妥协与规则调整，奠定制度韧性起点' },
+          { id: 'unify_it', name: '同盟统一意大利', sub: '意大利中部小城邦依靠同盟整合整个半岛' },
+          { id: 'punic', name: '布匿战争胜迦太基', sub: '战胜迦太基，全面掌控西地中海霸权' },
+          { id: 'east_rome', name: '东征继业者与埃及', sub: '征服马其顿希腊、重创塞琉古并吞并埃及托勒密' },
+          { id: 'principate', name: '凯撒独裁 → 屋大维元首', sub: '凯撒共和内独裁；屋大维留共和外壳开帝国时代' }
+        ]
+      },
+      e: {
+        title: '关卡五：欧亚草原游牧挤压与西罗马崩解（按因果传导排列）',
+        hint: '提示：草原自东向西挤压 → 游牧三路消耗波斯/希腊/罗马 → 罗马内因与边境负担叠加 → 日耳曼受逼迫涌入占领西罗马 → 中古草原更大规模征服伏笔。',
+        cards: [
+          { id: 'steppe_push', name: '草原自东向西挤压', sub: '游牧善骑射机动快，东端受压即向西迁徙' },
+          { id: 'border_drain', name: '三路冲击消耗帝国', sub: '持续骚扰波斯、希腊、罗马北境，抽干守边资源' },
+          { id: 'rome_strain', name: '罗马内外负担叠加', sub: '内部矛盾层层堆积，叠加长期外部边境压力' },
+          { id: 'west_fall', name: '日耳曼涌入西罗马', sub: '日耳曼被游牧逼迫，占领西罗马致其剧烈动荡' },
+          { id: 'medieval_echo', name: '中古更大规模迁徙', sub: '欧亚草原通道在中古时代继续上演征服浪潮' }
+        ]
       }
     };
 
@@ -899,12 +1126,14 @@
       tlBank = shuffle(pz.cards);
       tlChecked = false;
 
-      document.getElementById('btn-puzzle-a').className = key === 'a'
-        ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-[#1e4d7b] text-white transition'
-        : 'px-3 py-1.5 rounded-lg text-xs font-bold bg-[#ece2ce] text-[#3a2f25] transition';
-      document.getElementById('btn-puzzle-b').className = key === 'b'
-        ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-[#1e4d7b] text-white transition'
-        : 'px-3 py-1.5 rounded-lg text-xs font-bold bg-[#ece2ce] text-[#3a2f25] transition';
+      ['a', 'b', 'c', 'd', 'e'].forEach(k => {
+        const b = document.getElementById(`btn-puzzle-${k}`);
+        if (b) {
+          b.className = k === key
+            ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-[#1e4d7b] text-white transition'
+            : 'px-3 py-1.5 rounded-lg text-xs font-bold bg-[#ece2ce] text-[#3a2f25] transition';
+        }
+      });
 
       document.getElementById('tl-puzzle-title').textContent = pz.title;
       document.getElementById('tl-status-pill').textContent = '待排序';
@@ -1006,7 +1235,7 @@
         document.getElementById('tl-status-pill').textContent = '🎉 全部正确';
         fb.className = 'rounded-2xl p-4 text-sm bg-emerald-50 border border-emerald-300 text-emerald-900 font-medium animate-pop';
         fb.textContent = '🎉 完美通关！时间线严丝合缝，历史脉络已经被你牢牢拿捏！';
-        unlockRelic('egypt');
+        if (currentPuzzleKey === 'e') unlockRelic('classical_steppe'); else unlockRelic((currentPuzzleKey === 'c' || currentPuzzleKey === 'd') ? 'classical_greece' : 'egypt');
       } else {
         SFX.wrong();
         document.getElementById('tl-status-pill').textContent = `对 ${rightCount}/${pz.cards.length}`;
@@ -1124,9 +1353,111 @@
       }
     ];
 
+    const CLASSICAL_DILEMMAS = [
+      {
+        role: '雅典城邦执政官 · Athens',
+        title: '希波战争获胜后，如何对待盟邦与共同体规则？',
+        desc: '你们刚联手顶住波斯大军的横扫，但城邦人口与利益冲突激增，斯巴达也在虎视眈眈。',
+        choices: [
+          {
+            label: '坚守雅典小城邦规则，仅限成年男公民参与，与斯巴达争霸',
+            delta: { power: -15, trade: +5, legacy: +5 },
+            echo: '【真实历史走向】希腊城邦不愿改造共同体规则，战后爆发伯罗奔尼撒战争彼此消耗，最终给了北方马其顿可乘之机。'
+          },
+          {
+            label: '主动迭代规则、吸纳盟邦成员组建长期联邦制度',
+            delta: { power: +18, trade: +15, legacy: +20 },
+            echo: '【制度对照】城邦模式规模天花板很低——后来正是罗马凭借“持续妥协、吸纳与调整规则”突破了这一天花板。'
+          }
+        ]
+      },
+      {
+        role: '马其顿大帝 · Alexander',
+        title: '横扫波斯与埃及之后，如何稳固欧亚非大帝国？',
+        desc: '你已降服埃及、灭亡第一波斯并进军至印度河，但版图横跨欧亚非、族群极其复杂。',
+        choices: [
+          {
+            label: '依赖个人军事威望与武力震慑，暂不建立可迭代的治理制度',
+            delta: { power: +10, trade: -5, legacy: -15 },
+            echo: '【真实历史走向】征服是一次性军事成果而非制度成长；亚历山大一去世，缺乏制度韧性的大帝国立刻分裂成三块。'
+          },
+          {
+            label: '融合希腊与东方行政，建立可妥协、可传承的常设制度框架',
+            delta: { power: +15, trade: +18, legacy: +22 },
+            echo: '【制度洞察】单纯靠武力强行做大必然瓦解，唯有制度框架才能让庞大疆域跨越个人寿命长久运转。'
+          }
+        ]
+      },
+      {
+        role: '罗马首位元首 · Augustus (屋大维)',
+        title: '击败内战对手后，如何终结共和乱局？',
+        desc: '凯撒曾因独裁遇刺。作为凯撒甥孙兼养子，你手握重兵，元老院与公民都在观望你的选择。',
+        choices: [
+          {
+            label: '名义保留共和外壳建立元首制，依托行政、军队、税收、法律稳步运转',
+            delta: { power: +22, trade: +18, legacy: +25 },
+            echo: '【真实历史选择】屋大维以元首制开启罗马帝国时代，这套具备极强韧性的制度框架让罗马即便遇到坏皇帝也不会立刻崩溃。'
+          },
+          {
+            label: '当众废除元老院与共和名义，彻底推行个人独断专权',
+            delta: { power: -20, trade: -12, legacy: -15 },
+            echo: '【历史对照】缺乏妥协与制度缓冲，个人专断极易重演凯撒遇刺后的内战泥潭。'
+          }
+        ]
+      },
+      {
+        role: '古典印度觉醒者 · The Buddha',
+        title: '面对固化种姓秩序与婆罗门祭祀垄断',
+        desc: '次大陆小国林立、政权更迭频繁，唯独种姓结构与婆罗门祭司特权牢不可破。',
+        choices: [
+          {
+            label: '质疑婆罗门祭司特权与祭祀权威，提出面向精神解脱的新道路',
+            delta: { power: +5, trade: +12, legacy: +28 },
+            echo: '【真实历史选择】佛陀开启轴心时代印度思想大爆发，聚焦轮回与解脱；佛教后向外传播，本土婆罗门亦持续演化为印度教前身。'
+          },
+          {
+            label: '放弃思想革新，寄望于某个世俗小国建立罗马式常设政体',
+            delta: { power: -10, trade: -5, legacy: -18 },
+            echo: '【历史对照】古典印度思想的生命力远强于世俗国家组织能力，其真正影响世界的正是深邃的精神秩序。'
+          }
+        ]
+      },
+      {
+        role: '西罗马边防统帅 · Late Roman Frontier',
+        title: '草原挤压链条传导至欧洲，日耳曼族群大举压境！',
+        desc: '欧亚草原自东向西的游牧压力层层传导，大批被游牧逼迫的日耳曼部落涌向罗马北境，而帝国内部矛盾已堆积如山。',
+        choices: [
+          {
+            label: '抽调巨额财政与军团死守漫长北境防线，试图以制度吸纳缓冲',
+            delta: { power: -10, trade: -12, legacy: +15 },
+            echo: '【真实历史压力】游牧未必直接灭亡大帝国，却逼迫农耕帝国长期投入巨额资源消耗国力；随着内因与外压叠加，日耳曼终究涌入占领西罗马，拉开了中古大迁徙的序幕。'
+          },
+          {
+            label: '忽视北方草原传来的外部压力，继续放任帝国内耗',
+            delta: { power: -24, trade: -18, legacy: -10 },
+            echo: '【历史警示】内因积弊叠加外部游牧冲击，一旦失去防线与制度缓冲，西罗马便迅速陷入剧烈动荡与崩解。'
+          }
+        ]
+      }
+    ];
+    let dilEra = 'ancient';
+    let activeDilemmas = DILEMMAS;
     let dilIdx = 0;
     let dilStats = { power: 50, trade: 50, legacy: 50 };
     let dilLocked = false;
+    function setDilemmaEra(era) {
+      dilEra = era;
+      activeDilemmas = era === 'classical' ? CLASSICAL_DILEMMAS : DILEMMAS;
+      ['ancient', 'classical'].forEach(k => {
+        const b = document.getElementById(`btn-dera-${k}`);
+        if (b) {
+          b.className = k === era
+            ? 'px-3 py-1 rounded-full text-xs font-bold bg-[#18212e] text-[#f2cc7e] transition'
+            : 'px-3 py-1 rounded-full text-xs font-bold bg-[#ece2ce] text-[#3a2f25] transition';
+        }
+      });
+      restartDilemma();
+    }
 
     function clampStat(v) { return Math.max(0, Math.min(100, v)); }
 
@@ -1142,10 +1473,10 @@
       const res = document.getElementById('dilemma-result');
       updateMeters();
 
-      if (dilIdx >= DILEMMAS.length) {
+      if (dilIdx >= activeDilemmas.length) {
         stage.classList.add('hidden');
         res.classList.remove('hidden');
-        unlockRelic('india');
+        unlockRelic(dilEra === 'classical' ? 'classical_india' : 'india');
         const avg = Math.round((dilStats.power + dilStats.trade + dilStats.legacy) / 3);
         const titleEl = document.getElementById('dil-rank-title');
         const descEl = document.getElementById('dil-rank-desc');
@@ -1166,9 +1497,9 @@
       res.classList.add('hidden');
       dilLocked = false;
 
-      const d = DILEMMAS[dilIdx];
+      const d = activeDilemmas[dilIdx];
       document.getElementById('dil-role').textContent = d.role;
-      document.getElementById('dil-step').textContent = `抉择 ${dilIdx + 1} / ${DILEMMAS.length}`;
+      document.getElementById('dil-step').textContent = `抉择 ${dilIdx + 1} / ${activeDilemmas.length}`;
       document.getElementById('dil-title').textContent = d.title;
       document.getElementById('dil-desc').textContent = d.desc;
 
@@ -1189,7 +1520,7 @@
     function handleDilemmaChoice(cIdx) {
       if (dilLocked) return;
       dilLocked = true;
-      const d = DILEMMAS[dilIdx];
+      const d = activeDilemmas[dilIdx];
       const choice = d.choices[cIdx];
 
       dilStats.power = clampStat(dilStats.power + choice.delta.power);
@@ -1214,7 +1545,7 @@
         `属性变动：国力 ${fmt(choice.delta.power)} · 商贸 ${fmt(choice.delta.trade)} · 传承 ${fmt(choice.delta.legacy)}`;
       document.getElementById('dil-outcome-text').textContent = choice.echo;
       document.getElementById('dil-outcome').classList.remove('hidden');
-      document.getElementById('btn-dil-next').textContent = dilIdx === DILEMMAS.length - 1 ? '揭晓执政称号 →' : '下一场抉择 →';
+      document.getElementById('btn-dil-next').textContent = dilIdx === activeDilemmas.length - 1 ? '揭晓执政称号 →' : '下一场抉择 →';
     }
 
     function restartDilemma() {
@@ -1261,6 +1592,14 @@
 
       document.getElementById('btn-puzzle-a').addEventListener('click', () => { SFX.click(); loadPuzzle('a'); });
       document.getElementById('btn-puzzle-b').addEventListener('click', () => { SFX.click(); loadPuzzle('b'); });
+      document.getElementById('btn-puzzle-c').addEventListener('click', () => { SFX.click(); loadPuzzle('c'); });
+      document.getElementById('btn-puzzle-d').addEventListener('click', () => { SFX.click(); loadPuzzle('d'); });
+      document.getElementById('btn-puzzle-e').addEventListener('click', () => { SFX.click(); loadPuzzle('e'); });
+      document.getElementById('btn-qera-all').addEventListener('click', () => { SFX.click(); setQuizEra('all'); });
+      document.getElementById('btn-qera-ancient').addEventListener('click', () => { SFX.click(); setQuizEra('ancient'); });
+      document.getElementById('btn-qera-classical').addEventListener('click', () => { SFX.click(); setQuizEra('classical'); });
+      document.getElementById('btn-dera-ancient').addEventListener('click', () => { SFX.click(); setDilemmaEra('ancient'); });
+      document.getElementById('btn-dera-classical').addEventListener('click', () => { SFX.click(); setDilemmaEra('classical'); });
       document.getElementById('btn-tl-reset').addEventListener('click', () => { SFX.click(); loadPuzzle(currentPuzzleKey); });
       document.getElementById('btn-tl-check').addEventListener('click', checkTimeline);
       document.getElementById('btn-tl-hint').addEventListener('click', () => {
